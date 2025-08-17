@@ -1,0 +1,72 @@
+:root {
+  --tn-shadow-dark: rgba(0,0,0,0.25);
+  --tn-shadow-light: rgba(255,255,255,0.6);
+  --tn-shadow-outer: 3px 3px 6px var(--tn-shadow-dark), -3px -3px 6px var(--tn-shadow-light);
+  --tn-shadow-inner: inset 2px 2px 5px var(--tn-shadow-dark), inset -2px -2px 5px var(--tn-shadow-light);
+  --tn-btn-h: 1rem;
+  --tn-btn-gap: 0.15rem;
+  --tn-dot-size: calc(var(--tn-btn-h) - var(--tn-btn-gap) * 2);
+}
+
+.tn-root {
+  display: grid;
+  place-items: center;
+  background: hsl(var(--b1));     /* base-100 du thème */
+  color: hsl(var(--bc));          /* base-content */
+  border-radius: 12px;
+  padding: .5rem;
+  font-family: 'Space Grotesk', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  font-size: 16px;
+}
+@media (min-width: 480px) { .tn-root { font-size: 18px; } }
+@media (min-width: 768px) { .tn-root { font-size: 20px; } }
+
+.tn-wrapper {
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  padding: .4rem .6rem;
+  border-radius: 12px;
+  background: hsl(var(--b2));     /* base-200 */
+  box-shadow: var(--tn-shadow-outer);
+}
+
+.tn-text { font-size: .95rem; user-select: none; }
+
+.tn-checkbox { display: none; }
+
+.tn-button {
+  position: relative;
+  width: 1.8rem;                  /* un peu plus large = + lisible */
+  height: var(--tn-btn-h);
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow: var(--tn-shadow-inner);
+  background: hsl(var(--b3));     /* base-300 */
+  display: inline-block;
+}
+
+.tn-dot {
+  position: absolute;
+  top: 50%;
+  left: var(--tn-btn-gap);
+  width: var(--tn-dot-size);
+  height: var(--tn-dot-size);
+  transform: translateY(-50%);
+  border-radius: 50%;
+  box-shadow: var(--tn-shadow-outer);
+  background: hsl(var(--p));      /* primary */
+  transition: left .25s ease, background-color .25s ease;
+}
+
+/* Quand switch = DARK, on décale et on inverse la pastille */
+.tn-checkbox:checked + .tn-button .tn-dot {
+  left: calc(100% - var(--tn-dot-size) - var(--tn-btn-gap));
+  background: hsl(var(--pc));     /* primary-content pour contraste */
+}
+
+/* (Optionnel) petit halo quand hover/focus */
+.tn-button:hover .tn-dot,
+.tn-button:focus-visible .tn-dot {
+  box-shadow: 0 0 0 3px color-mix(in hsl, hsl(var(--p)) 35%, transparent);
+}
